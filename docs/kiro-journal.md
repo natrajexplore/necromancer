@@ -263,3 +263,9 @@
 - What Kiro did: Relabelled two journal entries to CLI, refreshed the commit counts and the deployed-build sentence from /healthz (068eb90), ticked the redeploy roadmap item and pushed a2b0587.
 - What the human corrected: The human decided only Kiro CLI was used and asked for the counts to come from git.
 - Kiro feature used: hooks, steering
+
+## 2026-11-30 — CLI
+- Spec task(s): none (vibe)
+- What Kiro did: Froze evidence counts (53 of 95 commits, anchored kiro-task grep), re-ran tests and healthz, ran doc and repo checks, pushed.
+- What the human corrected: none this session
+- Kiro feature used: steering
