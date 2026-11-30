@@ -257,3 +257,9 @@
 - What Kiro did: Rewrote the README and judge-facing docs from commands run that day, added docs/evidence.md and .github/scripts/check_docs.py, and pushed 068eb90.
 - What the human corrected: The human set the rules: every number from a command, no Crew, IDE, Web or Powers claims, Phase 2 stated honestly, TODO(owner) for unknowns.
 - Kiro feature used: hooks, steering
+
+## 2026-11-27 — CLI
+- Spec task(s): none (vibe)
+- What Kiro did: Relabelled two journal entries to CLI, refreshed the commit counts and the deployed-build sentence from /healthz (068eb90), ticked the redeploy roadmap item and pushed a2b0587.
+- What the human corrected: The human decided only Kiro CLI was used and asked for the counts to come from git.
+- Kiro feature used: hooks, steering
