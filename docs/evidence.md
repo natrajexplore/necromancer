@@ -23,7 +23,7 @@ Backend commands run from `backend/` with `$env:UV_PYTHON_PREFERENCE='only-syste
 | Lint | `uv run ruff check .` | All checks passed |
 | Format | `uv run ruff format --check .` | 154 files already formatted |
 | Types | `uv run mypy --strict necro` | Success: no issues found in 82 source files |
-| Tests and coverage | `$env:HYPOTHESIS_PROFILE='dev'; uv run pytest -q -m "not perf" --cov=necro --cov-report=term --cov-fail-under=90` | **2240 passed**, 1 skipped, 6 deselected, in 12 min 6 s. Coverage of `necro/`: **98.63%** (8,189 statements, 112 missed) |
+| Tests and coverage | `$env:HYPOTHESIS_PROFILE='dev'; uv run pytest -q -m "not perf" --cov=necro --cov-report=term --cov-fail-under=90` | **2240 passed**, 1 skipped, 6 deselected, in 13 min 58 s. Coverage of `necro/`: **98.63%** (8,189 statements, 112 missed) |
 | Performance checks | `uv run pytest -q -m perf` | 6 passed in 46 s |
 | Dependency audit | `uv run pip-audit` | No known vulnerabilities found (the local package `necromancer` is skipped because it is not on PyPI) |
 
@@ -86,8 +86,8 @@ disabled and fails on any serious or critical violation. Details are in [a11y-li
 | Acceptance criteria per spec | `foreach($s in 'necro-engine','migration-governance','graveyard-ui'){ "$s " + (Get-Content ".kiro/specs/$s/requirements.md" \| Select-String '^\d+\.\d+\s').Count }` | necro-engine 73, migration-governance 33, graveyard-ui 20: **126** |
 | Task boxes ticked per spec | `(Get-Content ".kiro/specs/$s/tasks.md" \| Select-String '^\s*- \[x\]').Count` for each spec | necro-engine 40 ticked, 6 open (Phase 2 tasks 10 to 13 and the two optional stretch tasks 14 and 15); migration-governance 10 ticked, 1 open (task 10, PDF and CSV export, Phase 2); graveyard-ui 9 ticked, 0 open |
 | Spec traceability | `python -I .github/scripts/check_repo.py` | every check ok: `.kiro` JSON, `.kiro` not ignored, spec traceability, sample annotations, synthetic IPs, 58 golden flows in 4 files |
-| Commits in total | `git rev-list --count HEAD` | **93**, at `b6ece18` |
-| Commits with a `kiro-task` trailer | `git log --grep="kiro-task" --oneline \| Measure-Object` | **53** of 93, at `b6ece18` |
+| Commits in total | `git rev-list --count HEAD` | **95**, at `0752f2a` |
+| Commits with a `kiro-task` trailer | `git log --grep="^kiro-task:" --oneline \| Measure-Object` | **53** of 95, at `0752f2a` |
 | Steering, hooks, agents | `(Get-ChildItem .kiro\steering).Count; (Get-ChildItem .kiro\hooks).Count; (Get-ChildItem .kiro\agents -Filter *.json).Count` | 8 steering docs, 6 hooks, 5 custom agents |
 | MCP tools | `.kiro/settings/mcp.json` and `backend/necro/mcp_tools.py` | `necromancer` server with 5 tools (`exhume`, `autopsy`, `resurrect`, `prove`, `gate`), plus `fetch` |
 | CI jobs | `Select-String -Path .github\workflows\ci.yml -Pattern '^  [a-z-]+:$'` | 4 jobs: `repo-integrity`, `backend`, `frontend`, `e2e` |

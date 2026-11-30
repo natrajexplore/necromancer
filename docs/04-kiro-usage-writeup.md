@@ -15,8 +15,8 @@ Only Kiro CLI is claimed. Kiro Crew, Kiro Web, Powers and a vibe-coded compariso
 - 59 of the 66 task boxes are ticked (necro-engine 40 of 46, migration-governance 10 of 11, graveyard-ui 9 of 9). The
   open ones are Phase 2 work (ASA 8.3+, time-range schedule objects, hit counts, NAT rule emission, PDF and CSV export)
   and two optional stretch tasks.
-- Each task was run in Kiro and committed with a `kiro-task: <spec>/<task>` trailer: 53 of the 93 commits at the time of
-  measuring (`git log --grep="kiro-task" --oneline`).
+- Each task was run in Kiro and committed with a `kiro-task: <spec>/<task>` trailer: 53 of the 95 commits at the time of
+  measuring (`git log --grep="^kiro-task:" --oneline`).
 - **Spec first, in practice.** When gating the tightened artifact turned out to be missing, the requirements
   (necro-engine 5.5 and 5.6, governance 1.8, 2.5, 4.8, 6.3 and 6.4) and the tasks were written first in the session, then
   the code. See `509b3a6` and the journal entry "necro-engine/7.1, migration-governance/11".
