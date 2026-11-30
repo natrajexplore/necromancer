@@ -368,7 +368,7 @@ follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privat
   `backend/` (`bc02282`, a test file) was formatted and committed outside Kiro after the Kiro usage limit was hit, as its
   message says.
 - **Claude** (Anthropic) was used for the planning documents in `docs/`, the first drafts of the specs, steering,
-  hooks and agents, the CI workflow, the repository-integrity script, code review, and fixes to the deploy script. 17 commits
+  hooks and agents, the CI workflow, the repository-integrity script, code review, and fixes to the deploy script. 19 commits
   carry a `Co-Authored-By: Claude` trailer (`git log --grep="Co-Authored-By: Claude"`).
 - **Third-party libraries** are listed in `backend/pyproject.toml` and `frontend/package.json` and pinned in `uv.lock` and
   `package-lock.json`. Fonts are OFL-licensed and self-hosted.

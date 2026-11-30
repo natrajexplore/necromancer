@@ -128,7 +128,7 @@ interactive (journal, 2026-11-24). Most of the work ran in the default agent.
 ## 9. Other tools and disclosure
 
 - Claude (Anthropic) was used for the planning documents, the first drafts of the specs, steering, hooks and agents, the
-  CI workflow, the repository-integrity script, code review, and fixes to the deploy script. 17 commits carry a
+  CI workflow, the repository-integrity script, code review, and fixes to the deploy script. 19 commits carry a
   `Co-Authored-By: Claude` trailer. All code under `backend/` and `frontend/` was generated in Kiro, with the one
   exception noted in section 7 (`bc02282`).
 - Libraries: FastAPI, pydantic, Hypothesis, Mangum, the MCP Python SDK, React, Vite, Tailwind CSS, TanStack Query,

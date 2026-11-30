@@ -91,7 +91,7 @@ disabled and fails on any serious or critical violation. Details are in [a11y-li
 | Steering, hooks, agents | `(Get-ChildItem .kiro\steering).Count; (Get-ChildItem .kiro\hooks).Count; (Get-ChildItem .kiro\agents -Filter *.json).Count` | 8 steering docs, 6 hooks, 5 custom agents |
 | MCP tools | `.kiro/settings/mcp.json` and `backend/necro/mcp_tools.py` | `necromancer` server with 5 tools (`exhume`, `autopsy`, `resurrect`, `prove`, `gate`), plus `fetch` |
 | CI jobs | `Select-String -Path .github\workflows\ci.yml -Pattern '^  [a-z-]+:$'` | 4 jobs: `repo-integrity`, `backend`, `frontend`, `e2e` |
-| Commits with a Claude co-author trailer | `git log --grep="Co-Authored-By: Claude" --oneline \| Measure-Object` | **17**. Only one of them, `bc02282`, touches `backend/` or `frontend/` (a test file, formatted and committed outside Kiro after the usage limit, as its message says) |
+| Commits with a Claude co-author trailer | `git log --grep="Co-Authored-By: Claude" --oneline \| Measure-Object` | **19**. Only one of them, `bc02282`, touches `backend/` or `frontend/` (a test file, formatted and committed outside Kiro after the usage limit, as its message says) |
 | First commit | `git log --reverse --format=%ad --date=short \| Select-Object -First 1` | 2026-11-10 |
 | Documentation hygiene | `python -I .github/scripts/check_docs.py` | 0 problems: UTF-8 without BOM, no mojibake, no e-mail addresses, links and anchors resolve, one H1 per file, no skipped heading levels |
 
