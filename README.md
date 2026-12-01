@@ -13,6 +13,13 @@
 2. A property-based oracle then checks that the old and the new policy decide every generated packet the same way, or shows the single smallest packet that does not.
 3. Six validation gates turn the evidence into a GO, CONDITIONAL or NO-GO verdict and a report a change advisory board can review.
 
+## Demo video
+
+[![NECROMANCER demo video](https://img.youtube.com/vi/LSY3UQnH_MM/hqdefault.jpg)](https://youtu.be/LSY3UQnH_MM)
+
+**https://youtu.be/LSY3UQnH_MM**: the full ritual on the `pix-2006-hq` sample, from Exhume to a baseline NO-GO and a
+tightened GO.
+
 ## Live demo
 
 **https://7bs6otuwci.execute-api.ap-southeast-2.amazonaws.com** (no login, no API keys, synthetic configs only)
@@ -33,8 +40,38 @@ Open the demo and use the bundled sample `pix-2006-hq`:
 The baseline verdict never changes because of the tightening. Both verdicts are in the report, and the tightened one is
 marked as a separate change.
 
-The deployed build is the one `/healthz` reports: commit `068eb90` (checked on 2026-11-27). Its application code is
-identical to the repository's latest commit; the commits after it change documentation only.
+The deployed build is the one `/healthz` reports: commit `068eb90` (checked again on 2026-12-01:
+`{"status":"ok","version":"0.1.0","commit":"068eb90f35cd"}`). Its application code is identical to the repository's
+latest commit; the commits after it change documentation only.
+
+### At a glance
+
+| | |
+|---|---|
+| Source dialects | Cisco PIX 6.x, ASA 7.x to 8.2, IOS 12.x |
+| Target | Palo Alto Networks PAN-OS candidate `set` commands |
+| Proof on the PIX sample | 30,712 flows in 3 contexts plus 16 of 16 golden flows, about 5 s (`--profile demo`) |
+| Backend | 2240 tests, 98.63% coverage, 94 property-based tests, 10 of 10 mutants caught |
+| Frontend | 124 unit tests, 9 Playwright and axe tests, Lighthouse 100 in all four categories |
+| Built with | Kiro CLI, spec first: 3 specs, 8 steering docs, 6 hooks, 5 custom agents, 1 MCP server |
+
+## What's new
+
+The latest work, newest first. Hashes are commits on `main`.
+
+| Date | Change |
+|---|---|
+| 2026-11-30 | **Freeze pass.** Evidence counts frozen at `0752f2a` (53 of 95 commits carry a `kiro-task` trailer, counted with an anchored `--grep="^kiro-task:"`), tests and `/healthz` re-run, doc and repository checks clean (`cb60f15`, `1a2906f`) |
+| 2026-11-27 | **Judge-facing docs rewritten** from commands run that day, with every number traced in [`docs/evidence.md`](docs/evidence.md) and a new documentation checker, `check_docs.py` (`068eb90`) |
+| 2026-11-27 | **Redaction hardened.** Closed secret leaks in TACACS, RADIUS, AAA, `username` attributes, ISAKMP, FTP and PPP forms, added a generic fallback and a Hypothesis leak property over the API and CLI (`1dc597c`) |
+| 2026-11-27 | **Accessibility and end-to-end tests.** axe, keyboard, focus and reduced-motion checks, Playwright smoke tests for the full ritual and the haunted path, Lighthouse 100/100/100/100; CI gained an end-to-end job (`bbd9009`, `5446cdd`) |
+| 2026-11-27 | **Tightened artifact gets its own verdict.** G4 uses the tightened proof and G6 re-runs the autopsy on the tightened policy, so the demo goes from a baseline NO-GO to a tightened GO without touching the baseline (`509b3a6`) |
+| 2026-11-27 | **Zero-trust tightening end to end.** Remediation proposals that a named person accepts or rejects, producing a separate, proved PAN-OS artifact with its own ledger (`0a32260`) |
+| 2026-11-27 | **Hosted on AWS.** SAM template, `deploy.ps1` and [`DEPLOY.md`](DEPLOY.md); an `EnableCdn=false` fallback lets one Lambda serve both the UI and the API (`bcf7bd7`, `42b5276`) |
+| 2026-11-27 | **Migration fidelity fixes.** To-the-box traffic modelled from the PIX/ASA management commands, sample golden flows loaded automatically, detection confidence of 0.95 when the version banner agrees with the syntax, host addresses in runbook checks, and the ledger records only flows whose decision really changes (`e0fd0f3`, `fe3e2cc`, `66277f9`, `f3636fb`, `5adf24d`) |
+| 2026-11-24 | **Haunt it.** A deliberately broken candidate for the demo, available in `prove`, the API, the CLI and MCP, and refused by `gate` and `grimoire` (`dfc04f6`) |
+
+The full history, session by session, is in the [Kiro journal](docs/kiro-journal.md).
 
 ## What is built
 
@@ -51,6 +88,9 @@ Every number in this README, with the command that produced it, is in [`docs/evi
 
 ## Contents
 
+- [Demo video](#demo-video)
+- [Live demo](#live-demo)
+- [What's new](#whats-new)
 - [The problem](#the-problem)
 - [The ritual](#the-ritual)
 - [Architecture](#architecture)
@@ -59,8 +99,10 @@ Every number in this README, with the command that produced it, is in [`docs/evi
 - [Readiness verdict and governance](#readiness-verdict-and-governance)
 - [Tests and quality](#tests-and-quality)
 - [Supported scope](#supported-scope)
+- [The sample graveyard](#the-sample-graveyard)
 - [Built with Kiro](#built-with-kiro)
 - [Quick start](#quick-start)
+- [HTTP API](#http-api)
 - [Repository map](#repository-map)
 - [Roadmap](#roadmap)
 - [Security and data notice](#security-and-data-notice)
@@ -238,6 +280,22 @@ export are Phase 2.
 
 NECROMANCER never connects to a device. It writes a candidate config for people to review and load themselves.
 
+## The sample graveyard
+
+Four synthetic configs ship in [`samples/dead-configs/`](samples/dead-configs), one tombstone each in the UI. Lines
+marked `! GHOST:` are seeded autopsy findings, and the recall test requires all 21 to be found.
+
+| Sample | Dialect | Seeded ghosts | Golden flows | Notes |
+|---|---|---|---|---|
+| `pix-2006-hq` | Cisco PIX 6.3(5) | 7 | 16 | The demo sample: security-level implicit permit, `nat-control`, telnet from outside (`AUT-0008`) |
+| `asa-8.2-branch` | Cisco ASA 8.2 | 3 | 13 | Pre-8.3 NAT (ACL on the mapped address), `neq`, ranges, nested groups, an `inactive` ACE |
+| `ios-12-edge` | Cisco IOS 12.4 | 5 | 13 | `established`, an interface with no ACL, to-the-box traffic, exact ICMP types |
+| `asa-9.8-dc` | Cisco ASA 9.8 | 6 | 16 (skipped) | Phase 2: object NAT, global ACL, same-security, IPv6. Gate G1 returns NO-GO by design |
+
+[`samples/broken-configs/`](samples/broken-configs) holds four negative fixtures (object-group cycle, undefined group,
+unsupported IOS constructs, out-of-scope mode). The trap-by-trap coverage map is in
+[`samples/README.md`](samples/README.md).
+
 ## Built with Kiro
 
 The application was built with **Kiro CLI**, spec first. Counts below come from the repository
@@ -247,7 +305,7 @@ The application was built with **Kiro CLI**, spec first. Counts below come from 
 |---|---|
 | Specs | 3 specs ([`necro-engine`](.kiro/specs/necro-engine), [`migration-governance`](.kiro/specs/migration-governance), [`graveyard-ui`](.kiro/specs/graveyard-ui)) with 126 acceptance criteria. 59 of 66 task boxes are ticked: necro-engine 40 of 46, migration-governance 10 of 11, graveyard-ui 9 of 9. The open ones are Phase 2 work and two optional stretch tasks. 53 of the 95 commits carry a `kiro-task` trailer |
 | Steering | 8 documents in 3 inclusion modes: always (product, tech, structure, security), fileMatch (policy-semantics, migration-governance, haunted-ui) and manual (pbt-playbook) |
-| Hooks | 6: proof of life on save, ghost-rule guard, readiness-gate guard, secret exorcist before writes, spec traceability, and a journal entry at the end of each session (43 entries in [`docs/kiro-journal.md`](docs/kiro-journal.md)) |
+| Hooks | 6: proof of life on save, ghost-rule guard, readiness-gate guard, secret exorcist before writes, spec traceability, and a journal entry at the end of each session (45 entries in [`docs/kiro-journal.md`](docs/kiro-journal.md)) |
 | Custom agents | 5 with scoped tools: `ghoul-parser`, `autopsy-surgeon`, `necromancer`, `oracle`, `gatekeeper`. The journal records `gatekeeper` in two sessions. The others are defined but not recorded as used |
 | MCP | The project's own server (`backend/mcp_server.py`, five tools) registered in `.kiro/settings/mcp.json`, plus `fetch` |
 | Property-based testing | Properties and the mutation suite were written in Kiro sessions and are run by a hook and by CI |
@@ -301,6 +359,29 @@ Other commands, from `backend/` unless noted:
 | `python -I .github/scripts/check_docs.py` (repository root) | Encoding, link and heading checks for the documentation |
 
 To deploy to your own AWS account, see [`DEPLOY.md`](DEPLOY.md).
+
+## HTTP API
+
+The UI, the CLI and the MCP server share one service layer, so the API returns the same results. Every `/v1` route
+takes JSON with the config text (`config`) and an optional `dialect`. Request and response models are in
+[`backend/necro/schemas.py`](backend/necro/schemas.py).
+
+| Route | Extra request fields | Returns |
+|---|---|---|
+| `POST /v1/exhume` | | Dialect, OS version, mode, detection confidence, interfaces, ACLs, NAT rule count, line coverage and unparsed lines |
+| `POST /v1/autopsy` | | Ghost-rule findings, counted by severity and by type |
+| `POST /v1/resurrect` | `tightening`, `budget`, `seed`, `profile`, `sample` | The PAN-OS candidate, the exorcism ledger, blocking lines, tightening proposals and, when selected, the proved tightened artifact |
+| `POST /v1/prove` | `budget`, `seed`, `profile`, `sample`, `haunt` | Pass or fail, the proof per context with golden flows and any shrunk counterexample |
+| `POST /v1/gate` | as `prove`, plus `sidecar`, `tightening`, `golden`, `name` | The verdict, coverage, proof summary and ledger, plus a separate verdict for the tightened artifact |
+| `POST /v1/grimoire` | as `gate` | Everything `gate` returns, plus the report in Markdown and print-ready HTML |
+| `GET /healthz` | | Status, version and the deployed commit |
+
+`sidecar` carries waivers, accepted risks, ledger decisions and the change record; the hosted demo does not store it.
+`golden` is golden-flow TOML text and overrides the golden flows of `sample`. `haunt` is for the demo only: `gate` and `grimoire`
+refuse it.
+
+A worked PowerShell call to `/v1/gate` that returns both verdicts is in
+[`docs/evidence.md`](docs/evidence.md#live-demo).
 
 ## Repository map
 

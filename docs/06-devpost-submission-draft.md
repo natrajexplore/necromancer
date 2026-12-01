@@ -87,7 +87,7 @@ Details are in the README.
 - Repository: https://github.com/natrajexplore/necromancer
 - Live demo: https://7bs6otuwci.execute-api.ap-southeast-2.amazonaws.com
 - Evidence for every number: [`evidence.md`](evidence.md)
-- Video (YouTube, under 3 minutes, script in [`05-demo-video-script.md`](05-demo-video-script.md)): TODO(owner)
+- Video (YouTube, under 3 minutes, script in [`05-demo-video-script.md`](05-demo-video-script.md)): https://youtu.be/LSY3UQnH_MM
 - Kiro Crew repository: not applicable
 - Startup site: TODO(owner)
 - Founder profile: TODO(owner)
